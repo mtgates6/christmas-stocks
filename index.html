@@ -59,7 +59,6 @@ button.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padd
       <div class="tot"><div><span class="small">Total value</span><br><b id="tv"></b></div><div class="r"><span class="small">Since purchase</span><br><b id="tc"></b></div></div>
     </div>
     <p class="msg" id="msg"></p>
-    <p class="note" id="note"></p>
   </div>
 </div>
 <script>
@@ -86,7 +85,7 @@ var CFG={
   $("g1").textContent="Merry Christmas, "+name+" 🎄";
   $("lbl").textContent=fam?"Family portfolio":"Issued to";
   $("who").textContent=name;
-  $("lead").textContent=fam?CFG.family.lead:"You are officially an investor. Here is what you own.";
+  $("lead").textContent=fam?CFG.family.lead:"Latest addition to the cousin fund... Anthropic aka Claude";
   var cost=0,val=0,html="";
   CFG.picks.forEach(function(p){
     var sh=p.each*(fam?n:1),ch=(p.now-p.buy)/p.buy*100;
@@ -99,7 +98,6 @@ var CFG={
   $("tc").textContent=(tc>=0?"+":"")+tc.toFixed(1)+"%";
   $("tc").className=tc>=0?"up":"down";
   $("msg").textContent=CFG.msg;
-  $("note").textContent="Tap a ticker to see its live price. Prices above last updated "+CFG.asOf+".";
   function snow(){
     for(var i=0;i<28;i++){
       var f=document.createElement("div");f.className="flake";f.textContent="❄";
