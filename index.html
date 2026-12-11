@@ -45,7 +45,6 @@ button.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padd
   <div id="gate">
     <button class="env" id="open" aria-label="Open your gift">🎁</button>
     <h1 id="g1"></h1>
-    <p>Your gift is a little different this year 😉</p>
     <button class="go" id="open2">Open your gift</button>
   </div>
   <div id="reveal">
@@ -61,15 +60,13 @@ button.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padd
     </div>
     <p class="msg" id="msg"></p>
     <p class="note" id="note"></p>
-    <p class="sign" id="sign"></p>
   </div>
 </div>
 <script>
 /* ===== EDIT THIS BLOCK ===== */
 var CFG={
-  from:"Matty",
   asOf:"Dec 25",                       // when you last updated the "now" prices
-  family:{name:"Grandma & Grandpa", lead:"Here is everything you gave this year, all in one place."},
+  family:{name:"Nana & Papa", lead:"Here is everything you gave this year, all in one place."},
   people:{scottie:"Scottie",patrick:"Patrick",hannah:"Hannah",matthew:"Matthew"},
   defaultView:"family",                // which view shows with no #name on the link
   msg:"Instead of something to unwrap, here's something to watch grow. Merry Christmas!",
@@ -103,7 +100,6 @@ var CFG={
   $("tc").className=tc>=0?"up":"down";
   $("msg").textContent=CFG.msg;
   $("note").textContent="Tap a ticker to see its live price. Prices above last updated "+CFG.asOf+".";
-  $("sign").textContent="Love, "+CFG.from;
   function snow(){
     for(var i=0;i<28;i++){
       var f=document.createElement("div");f.className="flake";f.textContent="❄";
