@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="A Christmas gift reveal page for a stock gift. The viewer taps a gift to open it and sees a certificate listing the shares they own, what they paid, current prices and gain or loss. Festive green, red and gold with falling snow. Similar to a digital gift card or stock certificate.">
+<style>
+:root{--bg:#0f1f17;--ink:#f6efe0;--muted:#b7c4b5;--gold:#e3b04b;--red:#c0392b;--card:#f6efe0;--cardink:#1d2a22;--up:#2e8b57;--down:#b03a2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#24402f,var(--bg) 65%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-x:hidden}
+.stage{width:100%;max-width:430px;position:relative;z-index:2}
+#gate h1{font-size:2rem;margin:0 0 8px}
+#gate p{color:var(--muted);margin:0 0 28px}
+.env{font-size:5rem;animation:bob 2s ease-in-out infinite;cursor:pointer;display:block;margin:0 auto 20px;background:none;border:0}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+button.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padding:14px 28px;font:700 1rem Georgia,serif;cursor:pointer}
+#reveal{display:none}
+.cert{background:var(--card);color:var(--cardink);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.5);transform-origin:top;animation:unfold .9s ease-out both;border:3px double var(--gold)}
+@keyframes unfold{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+.top{background:var(--red);color:#fff;padding:10px 20px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;text-align:center}
+.main{padding:20px 20px 8px}
+.small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7a6e}
+.who{font-size:1.9rem;font-weight:700;line-height:1.1;margin:4px 0 6px}
+.lead{margin:0 0 14px;color:#41524a}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px dashed #c4b88f}
+.tk{font-size:1.3rem;font-weight:700}
+.tk a{color:var(--cardink);text-decoration:none;border-bottom:2px solid var(--gold)}
+.sub{font-size:.8rem;color:#6b7a6e}
+.r{text-align:right}
+.pct{font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}
+.tot{background:#ece2c8;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.tot b{font-size:1.3rem}
+.msg{margin:24px 0 6px;font-size:1.2rem}
+.note{font-size:.72rem;color:var(--muted);margin:6px 0}
+.sign{margin:16px 0 4px;font-style:italic;font-size:1.25rem;color:var(--gold)}
+.car{display:flex;align-items:center;gap:8px;margin:6px 0 4px}.nav{background:none;border:2px solid var(--gold);color:var(--cardink);width:38px;height:38px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer;flex:none}.slot{flex:1;min-width:0;text-align:center;background:#fffaf0;border:2px solid var(--gold);border-radius:14px;padding:16px 10px;animation:flip .4s ease-out;touch-action:pan-y}@keyframes flip{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}.slot .tk{font-size:2.4rem;margin:4px 0}.one{font-size:.95rem;font-weight:700;color:var(--red)}.big{font-size:1.6rem;font-weight:700;margin-top:10px}.serial{font-size:.65rem;letter-spacing:.2em;color:#8a7a52;margin-top:10px}.dots{display:flex;justify-content:center;gap:6px;margin:8px 0 12px}.dots i{width:8px;height:8px;border-radius:50%;background:#c4b88f}.dots i.on{background:var(--red)}.stack{position:relative;isolation:isolate;margin:8px 16px 26px 6px}.stack:before{content:"";position:absolute;inset:0;z-index:-1;background:#efe6cc;border:2px solid var(--gold);border-radius:14px;transform:translate(14px,12px) rotate(2.5deg)}.slot{position:relative}.flake{position:fixed;top:-30px;color:#fff;opacity:.8;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) translateX(30px) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="gate">
+    <button class="env" id="open" aria-label="Open your gift">🎁</button>
+    <h1 id="g1"></h1>
+    <p>Your gift is a little different this year 😉</p>
+    <button class="go" id="open2">Open your gift</button>
+  </div>
+  <div id="reveal">
+    <div class="cert">
+      <div class="top">Certificate of Ownership</div>
+      <div class="main">
+        <div class="small" id="lbl"></div>
+        <div class="who" id="who"></div>
+        <p class="lead" id="lead"></p>
+        <div id="picks"></div>
+      </div>
+      <div class="tot"><div><span class="small">Total value</span><br><b id="tv"></b></div><div class="r"><span class="small">Since purchase</span><br><b id="tc"></b></div></div>
+    </div>
+    <p class="msg" id="msg"></p>
+    <p class="note" id="note"></p>
+    <p class="sign" id="sign"></p>
+  </div>
+</div>
+<script>
+/* ===== EDIT THIS BLOCK ===== */
+var CFG={
+  from:"Matty",
+  asOf:"Dec 25",                       // when you last updated the "now" prices
+  family:{name:"Grandma & Grandpa", lead:"Here is everything you gave this year, all in one place."},
+  people:{scottie:"Scottie",patrick:"Patrick",hannah:"Hannah",matthew:"Matthew"},
+  defaultView:"family",                // which view shows with no #name on the link
+  msg:"Instead of something to unwrap, here's something to watch grow. Merry Christmas!",
+  picks:[                              // each = shares per person. buy = price paid. now = price today (update by hand)
+    {t:"ANT", n:"",each:2,buy:119.79,now:119.79}
+  ]
+};
+/* ===== END EDIT BLOCK ===== */
+(function(){
+  function $(i){return document.getElementById(i)}
+  function m(x){return "$"+x.toFixed(2)}
+  var h=(location.hash||"").slice(1).toLowerCase();
+  var key=(CFG.people[h]||h==="family")?h:CFG.defaultView;
+  var fam=key==="family",n=Object.keys(CFG.people).length;
+  var name=fam?CFG.family.name:CFG.people[key];
+  document.title="Merry Christmas, "+name;
+  $("g1").textContent="Merry Christmas, "+name+" 🎄";
+  $("lbl").textContent=fam?"Family portfolio":"Issued to";
+  $("who").textContent=name;
+  $("lead").textContent=fam?CFG.family.lead:"You are officially an investor. Here is what you own.";
+  var cost=0,val=0,html="";
+  CFG.picks.forEach(function(p){
+    var sh=p.each*(fam?n:1),ch=(p.now-p.buy)/p.buy*100;
+    cost+=sh*p.buy;val+=sh*p.now;
+    html+='<div class="stack"><div class="slot"><div class="small">'+(fam?'Family holding':'Issued to '+name)+'</div><div class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></div>'+(p.n?'<div class="sub">'+p.n+'</div>':'')+'<div class="one">'+sh+' SHARES</div><div class="sub">Bought at '+m(p.buy)+' each</div><div class="big">'+m(sh*p.now)+'</div><div class="pct '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(1)+'% since purchase</div><div class="sub">Now '+m(p.now)+' per share</div></div></div>';
+  });
+  $("picks").innerHTML=html;
+  var tc=(val-cost)/cost*100;
+  $("tv").textContent=m(val);
+  $("tc").textContent=(tc>=0?"+":"")+tc.toFixed(1)+"%";
+  $("tc").className=tc>=0?"up":"down";
+  $("msg").textContent=CFG.msg;
+  $("note").textContent="Tap a ticker to see its live price. Prices above last updated "+CFG.asOf+".";
+  $("sign").textContent="Love, "+CFG.from;
+  function snow(){
+    for(var i=0;i<28;i++){
+      var f=document.createElement("div");f.className="flake";f.textContent="❄";
+      f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*16)+"px";
+      f.style.animationDuration=(7+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*10)+"s";
+      document.body.appendChild(f);
+    }
+  }
+  function open(){$("gate").style.display="none";$("reveal").style.display="block"}
+  $("open").onclick=open;$("open2").onclick=open;
+  snow();
+})();
+</script>
+</body>
+</html>
