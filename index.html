@@ -89,7 +89,7 @@ var CFG={
   $("g1").innerHTML="Merry Christmas, <br> "+name+" 🎄";
   $("lbl").textContent=fam?"Family portfolio":"Issued to";
   $("who").textContent=name;
-  $("lead").textContent=fam?CFG.family.lead:"Latest addition to the cousin fund... Anthropic aka Claude";
+  $("lead").textContent=fam?CFG.family.lead:"Your own piece of Anthropic, the company behind Claude";
   var cost=0,val=0,html="";
   CFG.picks.forEach(function(p){
     var sh=p.each*(fam?n:1),ch=(p.now-p.buy)/p.buy*100;
@@ -101,7 +101,7 @@ var CFG={
       var lab=fam?'Share '+(k+1)+' &middot; '+owners[k]:'Share '+(k+1)+' of '+sh;
       bk+='<div class="behind" style="z-index:-'+k+';left:'+(k*4)+'px;right:'+(k*4)+'px;bottom:-'+(k*S)+'px;filter:brightness('+(1-k*0.025)+')"><span style="height:'+S+'px;line-height:'+S+'px">'+lab+'</span></div>';
     }
-    html+='<div class="stack" style="margin:6px 4px '+(N*S+22)+'px 4px">'+bk+'<div class="slot"><div class="small">'+(fam?'Family holding':'Issued to '+name)+'</div><div class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></div>'+(p.n?'<div class="sub">'+p.n+'</div>':'')+'<div class="one">'+sh+' SHARES</div><div class="sub">Bought at '+m(p.buy)+' each</div><div class="big">'+m(sh*p.now)+'</div><div class="pct '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(1)+'% since purchase</div><div class="sub">Now '+m(p.now)+' per share</div></div></div>';
+    html+='<div class="stack" style="margin:6px 4px '+(N*S+22)+'px 4px">'+bk+'<div class="slot"><div class="small">'+(fam?'Family holding':'')+'</div><div class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></div>'+(p.n?'<div class="sub">'+p.n+'</div>':'')+'<div class="one">'+sh+' SHARES</div><div class="sub">Bought at '+m(p.buy)+' each</div><div class="big">'+m(sh*p.now)+'</div><div class="pct '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(1)+'% since purchase</div><div class="sub">Now '+m(p.now)+' per share</div></div></div>';
   });
   $("picks").innerHTML=html;
   var tc=(val-cost)/cost*100;
