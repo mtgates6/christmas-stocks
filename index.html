@@ -89,7 +89,7 @@ var CFG={
   $("g1").innerHTML="Merry Christmas, <br> "+name+" 🎄";
   $("lbl").textContent=fam?"Family portfolio":"Issued to";
   $("who").textContent=name;
-  $("lead").textContent=fam?CFG.family.lead:"Your own piece of Anthropic, the company behind Claude";
+  $("lead").textContent=fam?CFG.family.lead:"The latest addition to the cousin fund... <br> Your own piece of Anthropic, the company behind Claude.";
   var cost=0,val=0,html="";
   CFG.picks.forEach(function(p){
     var sh=p.each*(fam?n:1),ch=(p.now-p.buy)/p.buy*100;
