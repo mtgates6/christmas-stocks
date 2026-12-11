@@ -112,7 +112,6 @@ var CFG={
   $("tv").textContent=m(val);
   $("tc").textContent=(tc>=0?"+":"")+tc.toFixed(1)+"%";
   $("tc").className=tc>=0?"up":"down";
-  $("msg").textContent=CFG.msg;
   // fewer flakes on small screens keeps it smooth
   var cnt=window.innerWidth<600?16:28;
   for(var i=0;i<cnt;i++){
