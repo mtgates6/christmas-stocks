@@ -85,7 +85,7 @@ var CFG={
   var fam=key==="family",n=Object.keys(CFG.people).length;
   var name=fam?CFG.family.name:CFG.people[key];
   document.title="Merry Christmas, "+name;
-  $("g1").textContent="Merry Christmas, "+name+" 🎄";
+  $("g1").textContent="Merry Christmas, <br> "+name+" 🎄";
   $("lbl").textContent=fam?"Family portfolio":"Issued to";
   $("who").textContent=name;
   $("lead").textContent=fam?CFG.family.lead:"Latest addition to the cousin fund... Anthropic aka Claude";
