@@ -3,41 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1f17">
 <title>Merry Christmas</title>
-<meta name="claude:search" content="A Christmas gift reveal page for a stock gift. The viewer taps a gift to open it and sees a certificate listing the shares they own, what they paid, current prices and gain or loss. Festive green, red and gold with falling snow. Similar to a digital gift card or stock certificate.">
 <style>
-:root{--bg:#0f1f17;--ink:#f6efe0;--muted:#b7c4b5;--gold:#e3b04b;--red:#c0392b;--card:#f6efe0;--cardink:#1d2a22;--up:#2e8b57;--down:#b03a2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#24402f,var(--bg) 65%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow-x:hidden}
+:root{--bg:#0f1f17;--ink:#f6efe0;--muted:#b7c4b5;--gold:#e3b04b;--red:#c0392b;--card:#f6efe0;--cardink:#1d2a22;--up:#2e8b57;--down:#b03a2e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0%,#24402f,var(--bg) 65%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow-x:hidden;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .stage{width:100%;max-width:430px;position:relative;z-index:2}
-#gate h1{font-size:2rem;margin:0 0 8px}
-#gate p{color:var(--muted);margin:0 0 28px}
-.env{font-size:5rem;animation:bob 2s ease-in-out infinite;cursor:pointer;display:block;margin:0 auto 20px;background:none;border:0}
+#gate h1{font-size:clamp(1.6rem,7vw,2.1rem);margin:0 0 20px;line-height:1.15}
+.env{font-size:clamp(4rem,22vw,5.5rem);animation:bob 2s ease-in-out infinite;display:block;margin:0 auto 14px;background:none;border:0;padding:8px;cursor:pointer}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
-button.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padding:14px 28px;font:700 1rem Georgia,serif;cursor:pointer}
+.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;min-height:52px;padding:0 32px;font:700 1.05rem Georgia,serif;cursor:pointer;touch-action:manipulation}
+.go:active{transform:scale(.97)}
 #reveal{display:none}
 .cert{background:var(--card);color:var(--cardink);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.5);transform-origin:top;animation:unfold .9s ease-out both;border:3px double var(--gold)}
 @keyframes unfold{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
-.top{background:var(--red);color:#fff;padding:10px 20px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;text-align:center}
-.main{padding:20px 20px 8px}
-.small{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7a6e}
-.who{font-size:1.9rem;font-weight:700;line-height:1.1;margin:4px 0 6px}
-.lead{margin:0 0 14px;color:#41524a}
-.pick{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px dashed #c4b88f}
-.tk{font-size:1.3rem;font-weight:700}
-.tk a{color:var(--cardink);text-decoration:none;border-bottom:2px solid var(--gold)}
-.sub{font-size:.8rem;color:#6b7a6e}
-.r{text-align:right}
+.top{background:var(--red);color:#fff;padding:10px 16px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;text-align:center}
+.main{padding:18px 16px 6px}
+.small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#6b7a6e}
+.who{font-size:clamp(1.5rem,7vw,1.9rem);font-weight:700;line-height:1.1;margin:4px 0 6px;overflow-wrap:anywhere}
+.lead{margin:0 0 14px;color:#41524a;font-size:.95rem;line-height:1.35}
+.stack{position:relative;isolation:isolate}
+.behind{position:absolute;top:0;background:#efe6cc;border:2px solid var(--gold);border-radius:14px}
+.behind span{position:absolute;left:0;right:0;bottom:0;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#7d6d46;text-align:center;white-space:nowrap}
+.slot{position:relative;text-align:center;background:#fffaf0;border:2px solid var(--gold);border-radius:14px;padding:16px 10px}
+.tk{font-size:clamp(2rem,11vw,2.6rem);font-weight:700;margin:4px 0}
+.tk a{color:var(--cardink);text-decoration:none;display:inline-block;line-height:1;border-bottom:3px solid var(--gold);padding:0 2px 3px;margin-bottom:10px}
+.sub{font-size:.82rem;color:#6b7a6e;margin-top:2px}
+.one{font-size:.95rem;font-weight:700;color:var(--red)}
+.big{font-size:clamp(1.4rem,7vw,1.7rem);font-weight:700;margin-top:10px}
 .pct{font-weight:700}
 .up{color:var(--up)}.down{color:var(--down)}
-.tot{background:#ece2c8;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-.tot b{font-size:1.3rem}
-.msg{margin:24px 0 6px;font-size:1.2rem}
-.note{font-size:.72rem;color:var(--muted);margin:6px 0}
-.sign{margin:16px 0 4px;font-style:italic;font-size:1.25rem;color:var(--gold)}
-.car{display:flex;align-items:center;gap:8px;margin:6px 0 4px}.nav{background:none;border:2px solid var(--gold);color:var(--cardink);width:38px;height:38px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer;flex:none}.slot{flex:1;min-width:0;text-align:center;background:#fffaf0;border:2px solid var(--gold);border-radius:14px;padding:16px 10px;animation:flip .4s ease-out;touch-action:pan-y}@keyframes flip{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}.slot .tk{font-size:2.4rem;margin:4px 0}.one{font-size:.95rem;font-weight:700;color:var(--red)}.big{font-size:1.6rem;font-weight:700;margin-top:10px}.serial{font-size:.65rem;letter-spacing:.2em;color:#8a7a52;margin-top:10px}.dots{display:flex;justify-content:center;gap:6px;margin:8px 0 12px}.dots i{width:8px;height:8px;border-radius:50%;background:#c4b88f}.dots i.on{background:var(--red)}.stack{position:relative;isolation:isolate;margin:8px 16px 26px 6px}.stack:before{content:"";position:absolute;inset:0;z-index:-1;background:#efe6cc;border:2px solid var(--gold);border-radius:14px;transform:translate(14px,12px) rotate(2.5deg)}.slot{position:relative}.flake{position:fixed;top:-30px;color:#fff;opacity:.8;pointer-events:none;z-index:1;animation:fall linear infinite}
+.tot{background:#ece2c8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tot b{font-size:1.2rem}
+.r{text-align:right}
+.msg{margin:22px 4px 6px;font-size:clamp(1.05rem,4.6vw,1.2rem);line-height:1.4}
+.flake{position:fixed;top:-30px;color:#fff;opacity:.8;pointer-events:none;z-index:1;animation:fall linear infinite;will-change:transform}
 @keyframes fall{to{transform:translateY(112vh) translateX(30px) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.env,.flake,.cert{animation:none}.flake{display:none}}
 </style>
 </head>
 <body>
@@ -64,13 +68,12 @@ button.go{background:var(--gold);color:#1a1208;border:0;border-radius:999px;padd
 <script>
 /* ===== EDIT THIS BLOCK ===== */
 var CFG={
-  asOf:"Dec 25",                       // when you last updated the "now" prices
   family:{name:"Nana & Papa", lead:"Here is everything you gave this year, all in one place."},
   people:{scottie:"Scottie",patrick:"Patrick",hannah:"Hannah",matthew:"Matthew"},
-  defaultView:"family",                // which view shows with no #name on the link
+  defaultView:"family",                // view shown when the link has no #name
   msg:"Instead of something to unwrap, here's something to watch grow. Merry Christmas!",
-  picks:[                              // each = shares per person. buy = price paid. now = price today (update by hand)
-    {t:"ANT", n:"",each:2,buy:119.79,now:119.79}
+  picks:[                              // each = shares per person, buy = price paid, now = price today (update by hand)
+    {t:"ANT", n:"",each:2,buy:119.79,now:121.64}
   ]
 };
 /* ===== END EDIT BLOCK ===== */
@@ -90,7 +93,14 @@ var CFG={
   CFG.picks.forEach(function(p){
     var sh=p.each*(fam?n:1),ch=(p.now-p.buy)/p.buy*100;
     cost+=sh*p.buy;val+=sh*p.now;
-    html+='<div class="stack"><div class="slot"><div class="small">'+(fam?'Family holding':'Issued to '+name)+'</div><div class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></div>'+(p.n?'<div class="sub">'+p.n+'</div>':'')+'<div class="one">'+sh+' SHARES</div><div class="sub">Bought at '+m(p.buy)+' each</div><div class="big">'+m(sh*p.now)+'</div><div class="pct '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(1)+'% since purchase</div><div class="sub">Now '+m(p.now)+' per share</div></div></div>';
+    // wallet-style: one card behind per extra share (1 for a cousin, 7 for the family); only a labeled strip of each shows below the front card
+    var N=sh-1,S=fam?19:24,bk="",owners=[];
+    Object.keys(CFG.people).forEach(function(k){for(var j=0;j<p.each;j++)owners.push(CFG.people[k])});
+    for(var k=1;k<=N;k++){
+      var lab=fam?'Share '+(k+1)+' &middot; '+owners[k]:'Share '+(k+1)+' of '+sh;
+      bk+='<div class="behind" style="z-index:-'+k+';left:'+(k*4)+'px;right:'+(k*4)+'px;bottom:-'+(k*S)+'px;filter:brightness('+(1-k*0.025)+')"><span style="height:'+S+'px;line-height:'+S+'px">'+lab+'</span></div>';
+    }
+    html+='<div class="stack" style="margin:6px 4px '+(N*S+22)+'px 4px">'+bk+'<div class="slot"><div class="small">'+(fam?'Family holding':'Issued to '+name)+'</div><div class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></div>'+(p.n?'<div class="sub">'+p.n+'</div>':'')+'<div class="one">'+sh+' SHARES</div><div class="sub">Bought at '+m(p.buy)+' each</div><div class="big">'+m(sh*p.now)+'</div><div class="pct '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(1)+'% since purchase</div><div class="sub">Now '+m(p.now)+' per share</div></div></div>';
   });
   $("picks").innerHTML=html;
   var tc=(val-cost)/cost*100;
@@ -98,17 +108,16 @@ var CFG={
   $("tc").textContent=(tc>=0?"+":"")+tc.toFixed(1)+"%";
   $("tc").className=tc>=0?"up":"down";
   $("msg").textContent=CFG.msg;
-  function snow(){
-    for(var i=0;i<28;i++){
-      var f=document.createElement("div");f.className="flake";f.textContent="❄";
-      f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*16)+"px";
-      f.style.animationDuration=(7+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*10)+"s";
-      document.body.appendChild(f);
-    }
+  // fewer flakes on small screens keeps it smooth
+  var cnt=window.innerWidth<600?16:28;
+  for(var i=0;i<cnt;i++){
+    var f=document.createElement("div");f.className="flake";f.textContent="❄";
+    f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*14)+"px";
+    f.style.animationDuration=(8+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*10)+"s";
+    document.body.appendChild(f);
   }
   function open(){$("gate").style.display="none";$("reveal").style.display="block"}
   $("open").onclick=open;$("open2").onclick=open;
-  snow();
 })();
 </script>
 </body>
