@@ -9,8 +9,8 @@
 :root{--bg:#0f1f17;--ink:#f6efe0;--muted:#b7c4b5;--gold:#e3b04b;--red:#c0392b;--card:#f6efe0;--cardink:#1d2a22;--up:#2e8b57;--down:#b03a2e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0%,#24402f,var(--bg) 65%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;text-align:center;overflow-x:hidden;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.stage{width:100%;max-width:430px;position:relative;z-index:2}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 50% 0%,#24402f,var(--bg) 65%);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:flex-start;justify-content:center;text-align:center;overflow-x:hidden;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.stage{width:100%;max-width:560px;position:relative;z-index:2;margin:auto 0}
 #gate h1{font-size:clamp(1.6rem,7vw,2.1rem);margin:0 0 20px;line-height:1.15}
 .env{font-size:clamp(4rem,22vw,5.5rem);animation:bob 2s ease-in-out infinite;display:block;margin:0 auto 14px;background:none;border:0;padding:8px;cursor:pointer}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
@@ -20,29 +20,44 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circ
 .cert{background:var(--card);color:var(--cardink);border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.5);transform-origin:top;animation:unfold .9s ease-out both;border:3px double var(--gold)}
 @keyframes unfold{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
 .top{background:var(--red);color:#fff;padding:10px 16px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;text-align:center}
-.main{padding:18px 16px 6px}
+.main{padding:20px 20px 18px}
 .small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#6b7a6e}
 .who{font-size:clamp(1.5rem,7vw,1.9rem);font-weight:700;line-height:1.1;margin:4px 0 6px;overflow-wrap:anywhere}
-.lead{margin:0 0 14px;color:#41524a;font-size:.95rem;line-height:1.35}
-.stack{position:relative;isolation:isolate}
-.behind{position:absolute;top:0;background:#efe6cc;border:2px solid var(--gold);border-radius:14px}
-.behind span{position:absolute;left:0;right:0;bottom:0;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#7d6d46;text-align:center;white-space:nowrap}
-.slot{position:relative;text-align:center;background:#fffaf0;border:2px solid var(--gold);border-radius:14px;padding:16px 10px}
-.tk{font-size:clamp(2rem,11vw,2.6rem);font-weight:700;margin:4px 0}
-.tk a{color:var(--cardink);text-decoration:none;display:inline-block;line-height:1;border-bottom:3px solid var(--gold);padding:0 2px 3px;margin-bottom:10px}
-.sub{font-size:.82rem;color:#6b7a6e;margin-top:2px}
-.one{font-size:.95rem;font-weight:700;color:var(--red)}
-.big{font-size:clamp(1.4rem,7vw,1.7rem);font-weight:700;margin-top:10px}
-.pct{font-weight:700}
+.lead{margin:0 0 18px;color:#41524a;font-size:.95rem;line-height:1.45}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 10px}
+.summary-card{background:#fffaf0;border:1px solid #e4d7b8;border-radius:12px;padding:13px 12px;min-width:0}
+.summary-card span,.metric span{display:block;color:#6b7a6e;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.summary-card strong{display:block;margin-top:5px;font-size:clamp(1.05rem,3.8vw,1.35rem);overflow-wrap:anywhere}
+.summary-card small{display:block;margin-top:3px;font-size:.85rem}
+.summary-primary{background:#ece2c8}
+.quote-meta{margin:0 0 20px;color:#6b7a6e;text-align:right;font-size:.76rem}
+.section-heading{margin:20px 0 10px;font-size:1rem}
+.holding{background:#fffaf0;border:1px solid #e4d7b8;border-radius:14px;padding:16px}
+.holding+.holding{margin-top:12px}
+.holding-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid #e4d7b8}
+.tk{font-size:1.65rem;line-height:1.1;margin:4px 0 0}
+.tk a{color:var(--cardink);text-decoration:none;border-bottom:2px solid var(--gold)}
+.quote{text-align:right}
+.quote-price{display:block;margin-top:4px;font-size:1.3rem}
+.description{margin:10px 0 0;color:#41524a;font-size:.86rem}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:14px}
+.metric{min-width:0}
+.metric strong{display:block;margin-top:4px;font-size:1rem;overflow-wrap:anywhere}
+.metric small{font-size:.82rem}
+.ownership{margin-top:20px}
+.ownership-list{list-style:none;padding:0;margin:0;border-top:1px solid #e4d7b8}
+.ownership-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #e4d7b8}
+.owner-name{font-weight:700;overflow-wrap:anywhere}
+.owner-shares{font-size:.82rem;color:#6b7a6e}
+.owner-value{font-weight:700;text-align:right;white-space:nowrap}
+[hidden]{display:none!important}
 .up{color:var(--up)}.down{color:var(--down)}
-.tot{background:#ece2c8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tot b{font-size:1.2rem}
-.r{text-align:right}
 .msg{margin:22px 4px 6px;font-size:clamp(1.05rem,4.6vw,1.2rem);line-height:1.4}
 .flake{position:fixed;top:-30px;color:#fff;opacity:.8;pointer-events:none;z-index:1;animation:fall linear infinite;will-change:transform}
 @keyframes fall{to{transform:translateY(112vh) translateX(30px) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.env,.flake,.cert{animation:none}.flake{display:none}}
 #gate p{color:var(--muted);margin:22px 8px 0;line-height:1.4;text-wrap:balance}
+@media(max-width:440px){.main{padding:18px 14px 14px}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary-primary{grid-column:1/-1}.summary-card{padding:11px 9px}.holding{padding:13px}.ownership-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}.owner-shares{grid-column:1}.owner-value{grid-column:2;grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -56,14 +71,26 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circ
   </div>
   <div id="reveal">
     <div class="cert">
-      <div class="top">Certificate of Ownership</div>
+      <div class="top">Portfolio snapshot</div>
       <div class="main">
         <div class="small" id="lbl"></div>
         <div class="who" id="who"></div>
         <p class="lead" id="lead"></p>
-        <div id="picks"></div>
+        <section class="summary" aria-label="Portfolio summary">
+          <div class="summary-card summary-primary"><span>Current value</span><strong id="tv"></strong></div>
+          <div class="summary-card"><span>Cost basis</span><strong id="invested"></strong></div>
+          <div class="summary-card"><span>Total gain / loss</span><strong id="gain"></strong><small id="gainPct"></small></div>
+        </section>
+        <p class="quote-meta" id="quoteUpdated"></p>
+        <section aria-labelledby="holdingsHeading">
+          <h2 class="section-heading" id="holdingsHeading">Holdings</h2>
+          <div id="picks"></div>
+        </section>
+        <section class="ownership" id="ownershipSection" aria-labelledby="ownershipHeading">
+          <h2 class="section-heading" id="ownershipHeading">Family share breakdown</h2>
+          <ul class="ownership-list" id="ownershipList"></ul>
+        </section>
       </div>
-      <div class="tot"><div><span class="small">Total value</span><br><b id="tv"></b></div><div class="r"><span class="small">Since purchase</span><br><b id="tc"></b></div></div>
     </div>
     <p class="msg" id="msg"></p>
   </div>
@@ -71,6 +98,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circ
 <script>
 /* ===== EDIT THIS BLOCK ===== */
 var NOW=155.07;   // ANT's price today, updated by GitHub Actions
+var QUOTE_UPDATED="";   // set from Finnhub's quote timestamp
 var CFG={
   family:{name:"Nana & Papa", lead:"Here is everything you gave this year, in one place."},
   people:{scottie:"Scottie",patrick:"Patrick",hannah:"Hannah",matthew:"Matthew"},
@@ -83,7 +111,7 @@ var CFG={
 /* ===== END EDIT BLOCK ===== */
 (function(){
   function $(i){return document.getElementById(i)}
-  function m(x){return "$"+x.toFixed(2)}
+  function m(x){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(x)}
   var h=(location.hash||"").slice(1).toLowerCase();
   var key=(CFG.people[h]||h==="family")?h:CFG.defaultView;
   var fam=key==="family",n=Object.keys(CFG.people).length;
@@ -94,24 +122,41 @@ var CFG={
   $("lbl").textContent=fam?"Family portfolio":"Issued to";
   $("who").textContent=name;
   $("lead").innerHTML=fam?CFG.family.lead:"The latest addition to the cousin fund... <br> Your own piece of Anthropic, aka Claude.";
-  var cost=0,val=0,html="";
+  var cost=0,val=0,html="",portfolioGain=0;
+  var quoteTime=QUOTE_UPDATED?new Date(QUOTE_UPDATED):null;
+  $("quoteUpdated").textContent=quoteTime&&!isNaN(quoteTime.getTime())
+    ?"Quote as of "+new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(quoteTime)
+    :"Quote timestamp appears after the first Finnhub refresh.";
   CFG.picks.forEach(function(p){
     var sh=p.each*(fam?n:1),ch=(p.now-p.buy)/p.buy*100;
-    cost+=sh*p.buy;val+=sh*p.now;
-    // wallet-style: one card behind per extra share (1 for a cousin, 7 for the family); only a labeled strip of each shows below the front card
-    var N=sh-1,S=fam?19:24,bk="",owners=[];
-    Object.keys(CFG.people).forEach(function(k){for(var j=0;j<p.each;j++)owners.push(CFG.people[k])});
-    for(var k=1;k<=N;k++){
-      var lab=fam?'Share '+(k+1)+' &middot; '+owners[k]:'Share '+(k+1)+' of '+sh;
-      bk+='<div class="behind" style="z-index:-'+k+';left:'+(k*4)+'px;right:'+(k*4)+'px;bottom:-'+(k*S)+'px;filter:brightness('+(1-k*0.025)+')"><span style="height:'+S+'px;line-height:'+S+'px">'+lab+'</span></div>';
-    }
-    html+='<div class="stack" style="margin:6px 4px '+(N*S+22)+'px 4px">'+bk+'<div class="slot"><div class="small">'+(fam?'Family holding':'')+'</div><div class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></div>'+(p.n?'<div class="sub">'+p.n+'</div>':'')+'<div class="one">'+sh+' SHARES</div><div class="sub">Bought at '+m(p.buy)+' each</div><div class="big">'+m(sh*p.now)+'</div><div class="pct '+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(1)+'% since purchase</div><div class="sub">Now '+m(p.now)+' per share</div></div></div>';
+    var holdingCost=sh*p.buy,holdingValue=sh*p.now,gain=holdingValue-holdingCost;
+    cost+=holdingCost;val+=holdingValue;portfolioGain+=gain;
+    html+='<article class="holding"><div class="holding-header"><div><span class="small">Holding</span><h3 class="tk"><a target="_blank" rel="noopener" href="https://finance.yahoo.com/quote/'+p.t+'">'+p.t+'</a></h3></div><div class="quote"><span class="small">Price per share</span><strong class="quote-price">'+m(p.now)+'</strong></div></div>'+(p.n?'<p class="description">'+p.n+'</p>':'')+'<div class="metrics"><div class="metric"><span>Shares owned</span><strong>'+sh+'</strong></div><div class="metric"><span>Cost basis</span><strong>'+m(holdingCost)+'</strong></div><div class="metric"><span>Position value</span><strong>'+m(holdingValue)+'</strong></div><div class="metric"><span>Gain / loss</span><strong class="'+(gain>=0?'up':'down')+'">'+(gain>=0?'+':'-')+m(Math.abs(gain))+' <small>'+(ch>=0?'+':'')+ch.toFixed(1)+'%</small></strong></div></div></article>';
   });
   $("picks").innerHTML=html;
-  var tc=(val-cost)/cost*100;
   $("tv").textContent=m(val);
-  $("tc").textContent=(tc>=0?"+":"")+tc.toFixed(1)+"%";
-  $("tc").className=tc>=0?"up":"down";
+  $("invested").textContent=m(cost);
+  $("gain").textContent=(portfolioGain>=0?"+":"-")+m(Math.abs(portfolioGain));
+  $("gain").className=portfolioGain>=0?"up":"down";
+  var tc=cost?(portfolioGain/cost*100):0;
+  $("gainPct").textContent=(tc>=0?"+":"")+tc.toFixed(1)+"%";
+  $("gainPct").className=portfolioGain>=0?"up":"down";
+  $("ownershipSection").hidden=!fam;
+  if(fam){
+    Object.keys(CFG.people).forEach(function(personKey){
+      var personValue=0,shareLabels=[];
+      CFG.picks.forEach(function(p){
+        personValue+=p.each*p.now;
+        shareLabels.push(p.each+" "+p.t+" "+(p.each===1?"share":"shares"));
+      });
+      var row=document.createElement("li");row.className="ownership-row";
+      var owner=document.createElement("span");owner.className="owner-name";owner.textContent=CFG.people[personKey];
+      var shares=document.createElement("span");shares.className="owner-shares";shares.textContent=shareLabels.join(" · ");
+      var value=document.createElement("strong");value.className="owner-value";value.textContent=m(personValue);
+      row.appendChild(owner);row.appendChild(shares);row.appendChild(value);
+      $("ownershipList").appendChild(row);
+    });
+  }
   // fewer flakes on small screens keeps it smooth
   var cnt=window.innerWidth<600?16:28;
   for(var i=0;i<cnt;i++){

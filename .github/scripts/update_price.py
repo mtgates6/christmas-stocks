@@ -5,6 +5,7 @@ import re
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
@@ -33,6 +34,12 @@ def main():
     if not math.isfinite(current) or current <= 0:
         raise SystemExit("Finnhub returned no current price for ANT.")
 
+    timestamp = quote.get("t")
+    if isinstance(timestamp, bool) or not isinstance(timestamp, (int, float)):
+        raise SystemExit("Finnhub response did not contain a valid quote timestamp.")
+    if not math.isfinite(timestamp) or timestamp <= 0:
+        raise SystemExit("Finnhub returned no quote timestamp for ANT.")
+
     try:
         price = Decimal(str(current)).quantize(
             Decimal("0.01"), rounding=ROUND_HALF_UP
@@ -40,18 +47,30 @@ def main():
     except InvalidOperation:
         raise SystemExit("Finnhub returned an invalid current price.") from None
 
+    try:
+        quote_updated = datetime.fromtimestamp(timestamp, timezone.utc).isoformat(
+            timespec="seconds"
+        )
+    except (OverflowError, OSError, ValueError):
+        raise SystemExit("Finnhub returned an invalid quote timestamp.") from None
+
     index = Path(__file__).resolve().parents[2] / "index.html"
     content = index.read_text()
-    updated, count = re.subn(
+    updated, price_count = re.subn(
         r"(?m)^(var NOW=)[0-9]+(?:\.[0-9]+)?(;[^\n]*)$",
         rf"\g<1>{price:.2f}\g<2>",
         content,
     )
-    if count != 1:
-        raise SystemExit("Could not find exactly one NOW price in index.html.")
+    updated, timestamp_count = re.subn(
+        r'(?m)^(var QUOTE_UPDATED=)"[^"\n]*"(;[^\n]*)$',
+        rf"\g<1>{json.dumps(quote_updated)}\g<2>",
+        updated,
+    )
+    if price_count != 1 or timestamp_count != 1:
+        raise SystemExit("Could not find the price and quote timestamp in index.html.")
 
     index.write_text(updated)
-    print(f"Updated ANT price to {price:.2f}.")
+    print(f"Updated ANT price to {price:.2f} as of {quote_updated}.")
 
 
 if __name__ == "__main__":
